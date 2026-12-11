@@ -52,7 +52,7 @@
     border-bottom: 1px solid var(--border);
   }
   nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
-  .logo { font-family: var(--mono); font-size: 14px; color: var(--text); }
+  .logo { font-size: 15px; font-weight: 600; color: var(--text); }
   .logo span { color: var(--accent); }
   .nav-right { display: flex; align-items: center; gap: 22px; }
   .nav-links { display: flex; gap: 20px; list-style: none; }
@@ -67,8 +67,6 @@
 
   /* ---------- hero ---------- */
   .hero { padding: 110px 0 90px; border-bottom: 1px solid var(--border); }
-  .prompt { font-family: var(--mono); color: var(--muted); font-size: 14px; }
-  .prompt span { color: var(--accent); }
   h1 { font-size: 46px; font-weight: 650; letter-spacing: -0.02em; margin: 14px 0 6px; }
   .tagline { color: var(--muted); font-size: 18px; max-width: 640px; margin-top: 18px; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
@@ -143,6 +141,49 @@
   }
   .note b { color: var(--warn); font-weight: 600; }
 
+  /* ---------- flip cards ---------- */
+  .hint { color: var(--muted); font-size: 14px; margin: -16px 0 28px; }
+  .wrap.wide { max-width: 1160px; }
+  .flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+  .float-wrap { animation: float 6s ease-in-out infinite; }
+  .float-wrap:nth-child(2) { animation-delay: -2s; }
+  .float-wrap:nth-child(3) { animation-delay: -4s; }
+  .float-wrap:hover { animation-play-state: paused; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  .flip { perspective: 1400px; height: 530px; cursor: pointer; outline: none; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+  .flip.flipped .flip-inner { transform: rotateY(180deg); }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px; display: flex; flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,.25); transition: border-color .25s;
+  }
+  .flip:hover .face, .flip:focus-visible .face { border-color: var(--accent); }
+  .face h3 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+  .front .summary { margin: 16px 0; color: var(--text); }
+  .front .tags { margin-top: auto; }
+  .back { transform: rotateY(180deg); overflow-y: auto; font-size: 13.5px; line-height: 1.5; padding: 22px; }
+  .back ul { list-style: none; margin-bottom: 14px; }
+  .back li { padding-left: 16px; position: relative; margin-bottom: 6px; }
+  .back li::before { content: "›"; position: absolute; left: 0; color: var(--accent); }
+  .back .metrics { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 8px; margin: 4px 0 12px; }
+  .back .metric { padding: 10px; }
+  .back .metric .k { font-size: 12px; line-height: 1.35; }
+  .back table { margin: 0 0 8px; }
+  .back th, .back td { padding: 6px 6px; }
+  .back .metric .v { font-size: 16px; }
+  .back table { font-size: 12px; }
+  .back .note { font-size: 13px; margin-bottom: 12px; }
+  .eval-note { font-size: 13px; color: var(--muted); }
+  .back-foot { margin-top: auto; padding-top: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; }
+  .flip-cue { font-size: 13px; color: var(--muted); margin-top: 14px; }
+  .back-foot .flip-cue { margin-top: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .float-wrap { animation: none; }
+    .flip-inner { transition: none; }
+  }
+
   /* ---------- skills ---------- */
   .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
   .skill-group { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
@@ -179,7 +220,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><span>~/</span>pujya</a>
+    <a class="logo" href="#top">Pujya Kothapalli</a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#about">about</a></li>
@@ -196,7 +237,6 @@
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="prompt"><span>~/pujya</span> $ whoami</div>
     <h1>Pujya Kothapalli</h1>
     <p class="tagline">MS Data Science student at the University of Maryland, interested in building real-world solutions with AI. Passionate about AI agents, agentic architectures, RAG and LLM-powered applications.</p>
     <div class="links">
@@ -213,7 +253,6 @@
   <!-- ================= ABOUT ================= -->
   <section id="about">
     <div class="wrap reveal">
-      <div class="label">// about</div>
       <h2 class="section-title">What I work on</h2>
       <div class="about-grid">
         <div>
@@ -232,87 +271,118 @@
 
   <!-- ================= PROJECTS ================= -->
   <section id="projects">
-    <div class="wrap">
+    <div class="wrap wide">
       <div class="reveal">
-        <div class="label">// projects</div>
-        <h2 class="section-title">Things I've built</h2>
+        <h2 class="section-title">Projects</h2>
+        <p class="hint">Click a card to flip it.</p>
       </div>
+      <div class="flip-grid">
 
-      <article class="card reveal">
-        <div class="card-head">
-          <h3>Adaptive RAG System</h3>
-          <div class="card-links">
-            <a href="https://github.com/pujyakothapalli/ai-portfolio-rag" target="_blank" rel="noopener">repo ↗</a>
+        <!-- Adaptive RAG -->
+        <div class="float-wrap reveal">
+          <div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Adaptive RAG System, flip for details">
+            <div class="flip-inner">
+              <div class="face front">
+                <h3>Adaptive RAG System</h3>
+                <p class="summary">A RAG pipeline that picks its retrieval strategy based on the query, rather than using one fixed path for every question.</p>
+                <div class="tags">
+                  <span>LangChain</span><span>ChromaDB</span><span>BM25</span><span>Sentence Transformers</span><span>RAGAS</span><span>Docker</span><span>Railway</span>
+                </div>
+                <div class="flip-cue">details →</div>
+              </div>
+              <div class="face back">
+                <ul>
+                  <li>Query routing classifies each question as factual, analytical, summarization or conversational</li>
+                  <li>Hybrid BM25 + dense retrieval with cross-encoder reranking: retrieve wide (top-k=10), then rerank to n=5</li>
+                  <li>Self-RAG self-evaluation loop that retries low-confidence answers, with Claude Haiku as judge</li>
+                  <li>HuggingFace embeddings; containerized with Docker and deployed on Railway</li>
+                </ul>
+                <table>
+                  <thead><tr><th>RAGAS</th><th>Naive</th><th>Adaptive</th></tr></thead>
+                  <tbody>
+                    <tr><td>Faithfulness</td><td>0.859</td><td class="up">0.939</td></tr>
+                    <tr><td>Context precision</td><td>0.392</td><td class="up">0.664</td></tr>
+                    <tr><td>Average</td><td>0.690</td><td class="up">0.809</td></tr>
+                  </tbody>
+                </table>
+                <div class="back-foot">
+                  <a href="https://github.com/pujyakothapalli/ai-portfolio-rag" target="_blank" rel="noopener">repo ↗</a>
+                  <span class="flip-cue">← back</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="tags">
-          <span>LangChain</span><span>ChromaDB</span><span>BM25</span><span>Sentence Transformers</span><span>RAGAS</span><span>Docker</span><span>Railway</span>
-        </div>
-        <p>A RAG pipeline that picks its retrieval strategy based on the query, rather than using one fixed path for every question.</p>
-        <ul>
-          <li>Query routing classifies each question as factual, analytical, summarization or conversational</li>
-          <li>Hybrid BM25 + dense retrieval with cross-encoder reranking: retrieve wide (top-k=10), then rerank to n=5</li>
-          <li>Self-RAG self-evaluation loop that retries low-confidence answers, with Claude Haiku as judge</li>
-          <li>HuggingFace embeddings; containerized with Docker and deployed on Railway</li>
-        </ul>
-        <table>
-          <thead><tr><th>RAGAS metric</th><th>Naive RAG</th><th>Adaptive RAG</th></tr></thead>
-          <tbody>
-            <tr><td>Faithfulness</td><td>0.859</td><td class="up">0.939</td></tr>
-            <tr><td>Context precision</td><td>0.392</td><td class="up">0.664</td></tr>
-            <tr><td>Average</td><td>0.690</td><td class="up">0.809</td></tr>
-          </tbody>
-        </table>
-      </article>
 
-      <article class="card reveal">
-        <div class="card-head">
-          <h3>Autonomous Research Agent</h3>
-          <div class="card-links">
-            <a href="https://github.com/pujyakothapalli/autonomous-research-agent" target="_blank" rel="noopener">repo ↗</a>
+        <!-- Research Agent -->
+        <div class="float-wrap reveal">
+          <div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Autonomous Research Agent, flip for details">
+            <div class="flip-inner">
+              <div class="face front">
+                <h3>Autonomous Research Agent</h3>
+                <p class="summary">A six-node LangGraph pipeline that researches a question and writes a report in which every claim is bound to a source.</p>
+                <div class="tags">
+                  <span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>Pydantic</span><span>Tavily</span><span>pytest</span>
+                </div>
+                <div class="flip-cue">details →</div>
+              </div>
+              <div class="face back">
+                <ul>
+                  <li>Nodes: plan → search → verify → write → critique → finalize (four make LLM calls)</li>
+                  <li>Claim-to-source binding enforced with Pydantic structured outputs</li>
+                  <li>Bounded self-correction loop with conditional routing and best-draft selection</li>
+                  <li>Moved sentence extraction from LLM-as-judge to deterministic code to remove evaluator instability</li>
+                </ul>
+                <div class="metrics">
+                  <div class="metric"><div class="v">91.4%</div><div class="k">claims correctly sourced</div></div>
+                  <div class="metric"><div class="v">98.7%</div><div class="k">citation coverage</div></div>
+                  <div class="metric"><div class="v">8.2 → 0.0</div><div class="k">evaluator variance (pts)</div></div>
+                </div>
+                <div class="note"><b>Ablation:</b> a placebo-controlled ablation showed the critic loop gave no measurable benefit (net −1.2 vs. a 0.0 noise floor).</div>
+                <div class="back-foot">
+                  <a href="https://github.com/pujyakothapalli/autonomous-research-agent" target="_blank" rel="noopener">repo ↗</a>
+                  <span class="flip-cue">← back</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="tags">
-          <span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>Pydantic</span><span>Tavily</span><span>pytest</span>
-        </div>
-        <p>A six-node LangGraph pipeline that researches a question and writes a report in which every claim is bound to a source.</p>
-        <ul>
-          <li>Nodes: plan → search → verify → write → critique → finalize (four make LLM calls)</li>
-          <li>Claim-to-source binding enforced with Pydantic structured outputs</li>
-          <li>Bounded self-correction loop with conditional routing and best-draft selection</li>
-          <li>Moved sentence extraction from LLM-as-judge to deterministic code to remove evaluator instability</li>
-        </ul>
-        <div class="metrics">
-          <div class="metric"><div class="v">91.4%</div><div class="k">claims correctly sourced</div></div>
-          <div class="metric"><div class="v">98.7%</div><div class="k">citation coverage</div></div>
-          <div class="metric"><div class="v">8.2 → 0.0</div><div class="k">evaluator variance (points)</div></div>
-        </div>
-        <div class="note"><b>Ablation finding:</b> a placebo-controlled ablation showed the critic loop gave no measurable benefit (net −1.2 vs. a 0.0 noise floor).</div>
-      </article>
 
-      <article class="card reveal">
-        <div class="card-head">
-          <div>
-            <h3>Forkcast: Multi-Agent AI Meal Planner</h3>
-            <div class="card-sub">Agentic AI course capstone</div>
+        <!-- Forkcast -->
+        <div class="float-wrap reveal">
+          <div class="flip" tabindex="0" role="button" aria-pressed="false" aria-label="Forkcast, flip for details">
+            <div class="flip-inner">
+              <div class="face front">
+                <h3>Forkcast: Multi-Agent AI Meal Planner</h3>
+                <div class="card-sub">Agentic AI course capstone</div>
+                <p class="summary">A multi-agent meal planner built on a planner-executor architecture in LangGraph.</p>
+                <div class="tags">
+                  <span>LangChain</span><span>LangGraph</span><span>MCP</span><span>Gemini</span><span>pgvector</span><span>SQLite</span><span>Pydantic</span><span>Gradio</span>
+                </div>
+                <div class="flip-cue">details →</div>
+              </div>
+              <div class="face back">
+                <ul>
+                  <li>1 planner + 3 specialized agents, with tools served over MCP and multimodal perception</li>
+                  <li>Two-tier memory: async SQLite checkpointer for conversation state, PostgreSQL + pgvector for long-term semantic memory</li>
+                  <li>Reflexion (LLM-as-judge) and replanning for self-correction</li>
+                  <li>LangSmith tracing and live Gradio deployment</li>
+                </ul>
+                <div class="metrics">
+                  <div class="metric"><div class="v">4.00 → 4.42</div><div class="k">overall score (/5)</div></div>
+                  <div class="metric"><div class="v">2.5 → 5.0</div><div class="k">vague-request score</div></div>
+                </div>
+                <p class="eval-note">LLM-as-judge and LLM-as-jury over a 12-case test set (ambiguous, contradictory, impossible, vague, memory and tool-use cases).</p>
+                <div class="back-foot">
+                  <span></span>
+                  <span class="flip-cue">← back</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="tags">
-          <span>LangChain</span><span>LangGraph</span><span>MCP</span><span>Gemini</span><span>pgvector</span><span>SQLite</span><span>Pydantic</span><span>Gradio</span>
-        </div>
-        <p>A multi-agent meal planner built on a planner-executor architecture in LangGraph.</p>
-        <ul>
-          <li>1 planner + 3 specialized agents, with tools served over MCP and multimodal perception</li>
-          <li>Two-tier memory: async SQLite checkpointer for conversation state, PostgreSQL + pgvector for long-term semantic memory</li>
-          <li>Reflexion (LLM-as-judge) and replanning for self-correction</li>
-          <li>LangSmith tracing and live Gradio deployment</li>
-        </ul>
-        <div class="metrics">
-          <div class="metric"><div class="v">4.00 → 4.42</div><div class="k">overall score (/5)</div></div>
-          <div class="metric"><div class="v">2.5 → 5.0</div><div class="k">vague-request score</div></div>
-        </div>
-        <p class="card-sub">Evaluated with LLM-as-judge and LLM-as-jury over a 12-case test set (ambiguous, contradictory, impossible, vague, memory and tool-use cases).</p>
-      </article>
+
+      </div>
     </div>
   </section>
 
@@ -320,7 +390,6 @@
   <section id="skills">
     <div class="wrap">
       <div class="reveal">
-        <div class="label">// skills</div>
         <h2 class="section-title">Technical skills</h2>
       </div>
       <div class="skills-grid">
@@ -352,7 +421,6 @@
   <section id="experience">
     <div class="wrap">
       <div class="reveal">
-        <div class="label">// experience &amp; education</div>
         <h2 class="section-title">Where I've been</h2>
       </div>
       <div class="timeline">
@@ -389,7 +457,6 @@
   <section id="publications">
     <div class="wrap">
       <div class="reveal">
-        <div class="label">// publications</div>
         <h2 class="section-title">Publications</h2>
       </div>
       <div class="pub reveal">
@@ -414,7 +481,6 @@
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="contact">
     <div class="wrap reveal">
-      <div class="label">// contact</div>
       <h2 class="section-title">Get in touch</h2>
       <p>I'm looking for full-time ML, AI and data engineering roles starting June 2027. The fastest way to reach me is email.</p>
       <div class="links">
@@ -461,6 +527,18 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   sections.forEach(s => navIO.observe(s));
+
+  // ---- flip cards ----
+  document.querySelectorAll('.flip').forEach(card => {
+    const toggle = () => {
+      card.classList.toggle('flipped');
+      card.setAttribute('aria-pressed', card.classList.contains('flipped'));
+    };
+    card.addEventListener('click', e => { if (!e.target.closest('a')) toggle(); });
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
 
   document.getElementById('year').textContent = new Date().getFullYear();
 </script>
