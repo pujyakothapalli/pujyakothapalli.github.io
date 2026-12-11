@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pujya Kothapalli — ML & AI Systems</title>
+<meta name="description" content="Portfolio of Pujya Kothapalli: RAG, agentic AI systems, ML engineering, and publications.">
+<style>
+  :root, [data-theme="dark"] {
+    --bg: #0b0d10;
+    --bg-alt: #0e1115;
+    --panel: #12161b;
+    --border: #232a33;
+    --text: #d7dde4;
+    --muted: #8a94a0;
+    --accent: #5eead4;
+    --accent-dim: rgba(94,234,212,0.12);
+    --warn: #f5b971;
+    --nav-bg: rgba(11,13,16,0.8);
+  }
+  [data-theme="light"] {
+    --bg: #f7f8fa;
+    --bg-alt: #eef1f4;
+    --panel: #ffffff;
+    --border: #dde2e8;
+    --text: #1b2129;
+    --muted: #5d6773;
+    --accent: #0d9488;
+    --accent-dim: rgba(13,148,136,0.1);
+    --warn: #b45309;
+    --nav-bg: rgba(247,248,250,0.85);
+  }
+  :root {
+    --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--sans); line-height: 1.6; font-size: 16px;
+    transition: background .3s, color .3s;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--nav-bg); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .logo { font-family: var(--mono); font-size: 14px; color: var(--text); }
+  .logo span { color: var(--accent); }
+  .nav-right { display: flex; align-items: center; gap: 22px; }
+  .nav-links { display: flex; gap: 20px; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .nav-links a:hover, .nav-links a.active { color: var(--accent); text-decoration: none; }
+  .theme-btn {
+    background: none; border: 1px solid var(--border); color: var(--text);
+    border-radius: 6px; width: 34px; height: 34px; cursor: pointer; font-size: 15px;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+  @media (max-width: 720px) { .nav-links { display: none; } }
+
+  /* ---------- hero ---------- */
+  .hero { padding: 110px 0 90px; border-bottom: 1px solid var(--border); }
+  .prompt { font-family: var(--mono); color: var(--muted); font-size: 14px; }
+  .prompt span { color: var(--accent); }
+  h1 { font-size: 46px; font-weight: 650; letter-spacing: -0.02em; margin: 14px 0 6px; }
+  .tagline { color: var(--muted); font-size: 18px; max-width: 640px; margin-top: 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .links a {
+    font-family: var(--mono); font-size: 13px;
+    border: 1px solid var(--border); border-radius: 6px; padding: 8px 14px; color: var(--text);
+    transition: border-color .2s, color .2s;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  /* ---------- sections ---------- */
+  section { padding: 72px 0; border-bottom: 1px solid var(--border); }
+  section:nth-of-type(even) { background: var(--bg-alt); }
+  .label {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 8px;
+  }
+  h2.section-title { font-size: 28px; font-weight: 600; margin-bottom: 28px; letter-spacing: -0.01em; }
+
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  /* ---------- about ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+  .about-grid p { margin-bottom: 14px; }
+  .focus { list-style: none; }
+  .focus li {
+    font-family: var(--mono); font-size: 14px; padding: 10px 14px;
+    border: 1px solid var(--border); border-radius: 8px; margin-bottom: 8px; background: var(--panel);
+  }
+  .focus li::before { content: "▸ "; color: var(--accent); }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- cards ---------- */
+  .card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 10px; padding: 28px; margin-bottom: 24px;
+    transition: border-color .25s, transform .25s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  .card h3 { font-size: 21px; font-weight: 600; }
+  .card-sub { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .card-links { font-family: var(--mono); font-size: 13px; display: flex; gap: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 18px; }
+  .tags span {
+    font-family: var(--mono); font-size: 12px; color: var(--accent);
+    background: var(--accent-dim); border-radius: 4px; padding: 2px 8px;
+  }
+  .card p { margin-bottom: 14px; }
+  .card ul { list-style: none; margin-bottom: 16px; }
+  .card li { padding-left: 18px; position: relative; margin-bottom: 6px; }
+  .card li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+
+  .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 8px 0 18px; }
+  .metric { border: 1px solid var(--border); border-radius: 8px; padding: 14px; }
+  .metric .v { font-family: var(--mono); font-size: 26px; color: var(--accent); }
+  .metric .k { font-size: 13px; color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; margin: 8px 0 18px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
+  td.up { color: var(--accent); }
+
+  .note {
+    border-left: 2px solid var(--warn); padding: 10px 14px; font-size: 14px;
+    background: var(--accent-dim); border-radius: 0 6px 6px 0;
+  }
+  .note b { color: var(--warn); font-weight: 600; }
+
+  /* ---------- skills ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .skill-group { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 22px; }
+  .skill-group h4 { font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 14px; font-weight: 500; }
+  .skill-group .tags { margin: 0; }
+
+  /* ---------- timeline ---------- */
+  .timeline { border-left: 1px solid var(--border); margin-left: 6px; }
+  .tl-item { position: relative; padding: 0 0 32px 28px; }
+  .tl-item::before {
+    content: ""; position: absolute; left: -6px; top: 6px;
+    width: 11px; height: 11px; border-radius: 50%;
+    background: var(--bg); border: 2px solid var(--accent);
+  }
+  .tl-item h3 { font-size: 18px; font-weight: 600; }
+  .tl-item .card-sub { margin-bottom: 8px; }
+  .tl-item ul { list-style: none; }
+  .tl-item li { padding-left: 18px; position: relative; margin-bottom: 4px; }
+  .tl-item li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-family: var(--mono); }
+
+  /* ---------- publications ---------- */
+  .pub { padding: 18px 0; border-bottom: 1px solid var(--border); display: grid; grid-template-columns: 70px 1fr; gap: 16px; }
+  .pub:last-child { border-bottom: none; }
+  .pub .year { font-family: var(--mono); color: var(--accent); font-size: 14px; padding-top: 2px; }
+  .pub h3 { font-size: 17px; font-weight: 600; line-height: 1.45; }
+  .pub .card-sub { margin-top: 4px; }
+
+  /* ---------- contact ---------- */
+  .contact p { color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+  footer { padding: 36px 0 56px; font-family: var(--mono); font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><span>~/</span>pujya</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#about">about</a></li>
+        <li><a href="#projects">projects</a></li>
+        <li><a href="#skills">skills</a></li>
+        <li><a href="#experience">experience</a></li>
+        <li><a href="#publications">publications</a></li>
+        <li><a href="#contact">contact</a></li>
+      </ul>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark/light theme">☀</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="prompt"><span>~/pujya</span> $ whoami</div>
+    <h1>Pujya Kothapalli</h1>
+    <p class="tagline">MS Data Science student at the University of Maryland, interested in building real-world solutions with AI. Passionate about AI agents, agentic architectures, RAG and LLM-powered applications.</p>
+    <div class="links">
+      <a href="mailto:pujyakothapalli@gmail.com">email</a>
+      <a href="https://github.com/pujyakothapalli" target="_blank" rel="noopener">github</a>
+      <!-- TODO: replace with your LinkedIn profile URL -->
+      <a href="https://www.linkedin.com/in/YOUR-HANDLE/" target="_blank" rel="noopener">linkedin</a>
+      <!-- TODO: add resume.pdf to the repo, or delete this link -->
+      <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="wrap reveal">
+      <div class="label">// about</div>
+      <h2 class="section-title">What I work on</h2>
+      <div class="about-grid">
+        <div>
+          <p>I'm an MS Data Science student at the University of Maryland (expected May 2027) with a Computer Science background focused on AI.</p>
+          <p>Before grad school I spent about two years as a software engineer at Optum, where I built a production RAG pipeline over medical records and a Python pipeline that validated insurance claims. Before that, I interned at Microsoft India.</p>
+          <p>Recently I've been building RAG and multi-agent systems, and I evaluate them against baselines with RAGAS, citation checks and ablations.</p>
+        </div>
+        <ul class="focus">
+          <li>Machine learning</li>
+          <li>Data engineering</li>
+          <li>AI systems — RAG &amp; agents</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="label">// projects</div>
+        <h2 class="section-title">Things I've built</h2>
+      </div>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <h3>Adaptive RAG</h3>
+          <div class="card-links">
+            <!-- TODO: add repo and live demo URLs -->
+            <a href="https://github.com/pujyakothapalli/REPO-NAME" target="_blank" rel="noopener">repo ↗</a>
+            <a href="https://YOUR-APP.up.railway.app" target="_blank" rel="noopener">demo ↗</a>
+          </div>
+        </div>
+        <div class="tags">
+          <span>Python</span><span>BM25</span><span>Dense retrieval</span><span>Cross-encoder</span><span>Self-RAG</span><span>RAGAS</span><span>Docker</span><span>Railway</span>
+        </div>
+        <p>A RAG pipeline that picks its retrieval strategy based on the query, rather than using one fixed path for every question.</p>
+        <ul>
+          <li>Query-type routing selects the retrieval path per question</li>
+          <li>Hybrid retrieval combining BM25 and dense embeddings</li>
+          <li>Cross-encoder reranking of retrieved passages</li>
+          <li>Self-RAG confidence loop that re-retrieves when the answer isn't well supported</li>
+          <li>Containerized with Docker and deployed on Railway</li>
+        </ul>
+        <table>
+          <thead><tr><th>RAGAS metric</th><th>Naive RAG</th><th>Adaptive RAG</th></tr></thead>
+          <tbody>
+            <tr><td>Faithfulness</td><td>0.859</td><td class="up">0.939</td></tr>
+            <tr><td>Context precision</td><td>0.392</td><td class="up">0.664</td></tr>
+            <tr><td>Average</td><td>0.690</td><td class="up">0.809</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <h3>Autonomous Research Agent</h3>
+          <div class="card-links">
+            <!-- TODO: add repo URL -->
+            <a href="https://github.com/pujyakothapalli/REPO-NAME" target="_blank" rel="noopener">repo ↗</a>
+          </div>
+        </div>
+        <div class="tags">
+          <span>Python</span><span>LangGraph</span><span>Tavily</span><span>LLM evaluation</span>
+        </div>
+        <p>A six-node LangGraph pipeline that researches a question and writes a report in which every claim is bound to a source.</p>
+        <ul>
+          <li>Nodes: planner → search → verify → write → critique → finalize (four make LLM calls)</li>
+          <li>Claim-to-source binding so each statement traces back to evidence</li>
+          <li>Web search via Tavily</li>
+        </ul>
+        <div class="metrics">
+          <div class="metric"><div class="v">91.4%</div><div class="k">claims correctly sourced</div></div>
+          <div class="metric"><div class="v">98.7%</div><div class="k">citation coverage</div></div>
+        </div>
+        <div class="note"><b>Ablation finding:</b> a placebo-controlled ablation showed the critic loop gave no measurable benefit (net −1.2 vs. a 0.0 noise floor).</div>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-head">
+          <div>
+            <h3>Forkcast</h3>
+            <div class="card-sub">Agentic AI course capstone</div>
+          </div>
+          <div class="card-links">
+            <!-- TODO: add repo and live Gradio URLs -->
+            <a href="https://github.com/pujyakothapalli/REPO-NAME" target="_blank" rel="noopener">repo ↗</a>
+            <a href="https://YOUR-GRADIO-LINK" target="_blank" rel="noopener">demo ↗</a>
+          </div>
+        </div>
+        <div class="tags">
+          <span>Python</span><span>LangGraph</span><span>MCP</span><span>PostgreSQL</span><span>SQLite</span><span>Gradio</span>
+        </div>
+        <p>A multi-agent meal planner built on LangGraph.</p>
+        <ul>
+          <li>Multiple agents coordinated through LangGraph</li>
+          <li>Tools exposed through MCP</li>
+          <li>Persistent memory in Postgres/SQLite</li>
+          <li>Live deployment with a Gradio interface</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= SKILLS ================= -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="label">// skills</div>
+        <h2 class="section-title">Technical skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h4>Machine Learning &amp; AI</h4>
+          <div class="tags">
+            <span>Supervised Learning</span><span>Unsupervised Learning</span><span>Deep Learning</span><span>NLP</span><span>Computer Vision</span><span>Reinforcement Learning</span><span>RAG</span><span>LLMs</span><span>Generative AI</span><span>Prompt Engineering</span><span>Embeddings</span><span>Vector Databases</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Languages</h4>
+          <div class="tags"><span>Python</span><span>SQL</span><span>R</span><span>Scala</span></div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Frameworks &amp; Libraries</h4>
+          <div class="tags">
+            <span>PyTorch</span><span>TensorFlow</span><span>Scikit-Learn</span><span>Pandas</span><span>NumPy</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>Hugging Face Transformers</span><span>PySpark</span><span>OpenCV</span><span>spaCy</span><span>RAGAS</span>
+          </div>
+        </div>
+        <div class="skill-group reveal">
+          <h4>Tools &amp; Platforms</h4>
+          <div class="tags"><span>Azure Cloud</span><span>Git</span><span>ChromaDB</span><span>Spark</span><span>Docker</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXPERIENCE ================= -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="label">// experience &amp; education</div>
+        <h2 class="section-title">Where I've been</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <h3>MS in Data Science — University of Maryland</h3>
+          <div class="card-sub">Expected May 2027 · GPA 4.0</div>
+        </div>
+        <div class="tl-item reveal">
+          <h3>Associate Software Engineer 2 — Optum</h3>
+          <!-- TODO: add dates -->
+          <div class="card-sub">~2 years</div>
+          <ul>
+            <li>Built a production RAG pipeline over medical records</li>
+            <li>Built a Python pipeline that validated insurance claims</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <!-- TODO: add role title, dates, and what you worked on -->
+          <h3>Intern — Microsoft India</h3>
+        </div>
+        <div class="tl-item reveal">
+          <!-- TODO: add university name and graduation year -->
+          <h3>B.Tech/BS in Computer Science (AI focus)</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PUBLICATIONS ================= -->
+  <section id="publications">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="label">// publications</div>
+        <h2 class="section-title">Publications</h2>
+      </div>
+      <div class="pub reveal">
+        <div class="year">2023</div>
+        <div>
+          <!-- TODO: add venue name and link (e.g. IEEE Xplore / DOI) -->
+          <h3>Exploring the Power of Deep Learning for Seamless Background Audio Generation in Videos</h3>
+          <div class="card-sub">Nov. 2023 · ISBN 979-8-3503-3509-5</div>
+        </div>
+      </div>
+      <div class="pub reveal">
+        <div class="year">2023</div>
+        <div>
+          <!-- TODO: add venue name and link (e.g. IEEE Xplore / DOI) -->
+          <h3>Comparative Study of Deep Classifiers for Early Dementia Detection using Speech Transcripts</h3>
+          <div class="card-sub">Feb. 2023 · ISBN 978-1-6654-7350-7</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <div class="label">// contact</div>
+      <h2 class="section-title">Get in touch</h2>
+      <p>I'm looking for full-time ML, AI and data engineering roles starting June 2027. The fastest way to reach me is email.</p>
+      <div class="links">
+        <a href="mailto:pujyakothapalli@gmail.com">pujyakothapalli@gmail.com</a>
+        <a href="https://github.com/pujyakothapalli" target="_blank" rel="noopener">github</a>
+        <a href="https://www.linkedin.com/in/YOUR-HANDLE/" target="_blank" rel="noopener">linkedin</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="year"></span> Pujya Kothapalli</div>
+</footer>
+
+<script>
+  // ---- theme toggle (remembers choice) ----
+  const root = document.documentElement;
+  const btn = document.getElementById('themeBtn');
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    btn.textContent = t === 'dark' ? '☀' : '☾';
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+  btn.addEventListener('click', () => setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
+
+  // ---- reveal on scroll ----
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // ---- active nav link ----
+  const links = document.querySelectorAll('.nav-links a');
+  const sections = document.querySelectorAll('main section');
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      }
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(s => navIO.observe(s));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
