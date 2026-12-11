@@ -202,9 +202,7 @@
     <div class="links">
       <a href="mailto:pujyakothapalli@gmail.com">email</a>
       <a href="https://github.com/pujyakothapalli" target="_blank" rel="noopener">github</a>
-      <!-- TODO: replace with your LinkedIn profile URL -->
-      <a href="https://www.linkedin.com/in/YOUR-HANDLE/" target="_blank" rel="noopener">linkedin</a>
-      <!-- TODO: add resume.pdf to the repo, or delete this link -->
+      <a href="https://www.linkedin.com/in/pujya-kothapalli-6b0b77201/" target="_blank" rel="noopener">linkedin</a>
       <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
     </div>
   </div>
@@ -220,7 +218,7 @@
       <div class="about-grid">
         <div>
           <p>I'm an MS Data Science student at the University of Maryland (expected May 2027) with a Computer Science background focused on AI.</p>
-          <p>Before grad school I spent about two years as a software engineer at Optum, where I built a production RAG pipeline over medical records and a Python pipeline that validated insurance claims. Before that, I interned at Microsoft India.</p>
+          <p>Before grad school I spent two years as a software engineer at Optum (2023–2025), where I built a production RAG pipeline over medical records, automated insurance-claim validation, and led a migration to Azure. Before that, I interned at Microsoft India.</p>
           <p>Recently I've been building RAG and multi-agent systems, and I evaluate them against baselines with RAGAS, citation checks and ablations.</p>
         </div>
         <ul class="focus">
@@ -242,23 +240,20 @@
 
       <article class="card reveal">
         <div class="card-head">
-          <h3>Adaptive RAG</h3>
+          <h3>Adaptive RAG System</h3>
           <div class="card-links">
-            <!-- TODO: add repo and live demo URLs -->
-            <a href="https://github.com/pujyakothapalli/REPO-NAME" target="_blank" rel="noopener">repo ↗</a>
-            <a href="https://YOUR-APP.up.railway.app" target="_blank" rel="noopener">demo ↗</a>
+            <a href="https://github.com/pujyakothapalli/ai-portfolio-rag" target="_blank" rel="noopener">repo ↗</a>
           </div>
         </div>
         <div class="tags">
-          <span>Python</span><span>BM25</span><span>Dense retrieval</span><span>Cross-encoder</span><span>Self-RAG</span><span>RAGAS</span><span>Docker</span><span>Railway</span>
+          <span>LangChain</span><span>ChromaDB</span><span>BM25</span><span>Sentence Transformers</span><span>RAGAS</span><span>Docker</span><span>Railway</span>
         </div>
         <p>A RAG pipeline that picks its retrieval strategy based on the query, rather than using one fixed path for every question.</p>
         <ul>
-          <li>Query-type routing selects the retrieval path per question</li>
-          <li>Hybrid retrieval combining BM25 and dense embeddings</li>
-          <li>Cross-encoder reranking of retrieved passages</li>
-          <li>Self-RAG confidence loop that re-retrieves when the answer isn't well supported</li>
-          <li>Containerized with Docker and deployed on Railway</li>
+          <li>Query routing classifies each question as factual, analytical, summarization or conversational</li>
+          <li>Hybrid BM25 + dense retrieval with cross-encoder reranking: retrieve wide (top-k=10), then rerank to n=5</li>
+          <li>Self-RAG self-evaluation loop that retries low-confidence answers, with Claude Haiku as judge</li>
+          <li>HuggingFace embeddings; containerized with Docker and deployed on Railway</li>
         </ul>
         <table>
           <thead><tr><th>RAGAS metric</th><th>Naive RAG</th><th>Adaptive RAG</th></tr></thead>
@@ -274,22 +269,23 @@
         <div class="card-head">
           <h3>Autonomous Research Agent</h3>
           <div class="card-links">
-            <!-- TODO: add repo URL -->
-            <a href="https://github.com/pujyakothapalli/REPO-NAME" target="_blank" rel="noopener">repo ↗</a>
+            <a href="https://github.com/pujyakothapalli/autonomous-research-agent" target="_blank" rel="noopener">repo ↗</a>
           </div>
         </div>
         <div class="tags">
-          <span>Python</span><span>LangGraph</span><span>Tavily</span><span>LLM evaluation</span>
+          <span>LangGraph</span><span>LangChain</span><span>Claude API</span><span>Pydantic</span><span>Tavily</span><span>pytest</span>
         </div>
         <p>A six-node LangGraph pipeline that researches a question and writes a report in which every claim is bound to a source.</p>
         <ul>
-          <li>Nodes: planner → search → verify → write → critique → finalize (four make LLM calls)</li>
-          <li>Claim-to-source binding so each statement traces back to evidence</li>
-          <li>Web search via Tavily</li>
+          <li>Nodes: plan → search → verify → write → critique → finalize (four make LLM calls)</li>
+          <li>Claim-to-source binding enforced with Pydantic structured outputs</li>
+          <li>Bounded self-correction loop with conditional routing and best-draft selection</li>
+          <li>Moved sentence extraction from LLM-as-judge to deterministic code to remove evaluator instability</li>
         </ul>
         <div class="metrics">
           <div class="metric"><div class="v">91.4%</div><div class="k">claims correctly sourced</div></div>
           <div class="metric"><div class="v">98.7%</div><div class="k">citation coverage</div></div>
+          <div class="metric"><div class="v">8.2 → 0.0</div><div class="k">evaluator variance (points)</div></div>
         </div>
         <div class="note"><b>Ablation finding:</b> a placebo-controlled ablation showed the critic loop gave no measurable benefit (net −1.2 vs. a 0.0 noise floor).</div>
       </article>
@@ -297,25 +293,25 @@
       <article class="card reveal">
         <div class="card-head">
           <div>
-            <h3>Forkcast</h3>
+            <h3>Forkcast: Multi-Agent AI Meal Planner</h3>
             <div class="card-sub">Agentic AI course capstone</div>
-          </div>
-          <div class="card-links">
-            <!-- TODO: add repo and live Gradio URLs -->
-            <a href="https://github.com/pujyakothapalli/REPO-NAME" target="_blank" rel="noopener">repo ↗</a>
-            <a href="https://YOUR-GRADIO-LINK" target="_blank" rel="noopener">demo ↗</a>
           </div>
         </div>
         <div class="tags">
-          <span>Python</span><span>LangGraph</span><span>MCP</span><span>PostgreSQL</span><span>SQLite</span><span>Gradio</span>
+          <span>LangChain</span><span>LangGraph</span><span>MCP</span><span>Gemini</span><span>pgvector</span><span>SQLite</span><span>Pydantic</span><span>Gradio</span>
         </div>
-        <p>A multi-agent meal planner built on LangGraph.</p>
+        <p>A multi-agent meal planner built on a planner-executor architecture in LangGraph.</p>
         <ul>
-          <li>Multiple agents coordinated through LangGraph</li>
-          <li>Tools exposed through MCP</li>
-          <li>Persistent memory in Postgres/SQLite</li>
-          <li>Live deployment with a Gradio interface</li>
+          <li>1 planner + 3 specialized agents, with tools served over MCP and multimodal perception</li>
+          <li>Two-tier memory: async SQLite checkpointer for conversation state, PostgreSQL + pgvector for long-term semantic memory</li>
+          <li>Reflexion (LLM-as-judge) and replanning for self-correction</li>
+          <li>LangSmith tracing and live Gradio deployment</li>
         </ul>
+        <div class="metrics">
+          <div class="metric"><div class="v">4.00 → 4.42</div><div class="k">overall score (/5)</div></div>
+          <div class="metric"><div class="v">2.5 → 5.0</div><div class="k">vague-request score</div></div>
+        </div>
+        <p class="card-sub">Evaluated with LLM-as-judge and LLM-as-jury over a 12-case test set (ambiguous, contradictory, impossible, vague, memory and tool-use cases).</p>
       </article>
     </div>
   </section>
@@ -361,25 +357,29 @@
       </div>
       <div class="timeline">
         <div class="tl-item reveal">
-          <h3>MS in Data Science — University of Maryland</h3>
-          <div class="card-sub">Expected May 2027 · GPA 4.0</div>
+          <h3>MS in Data Science — University of Maryland, College Park</h3>
+          <div class="card-sub">Aug 2025 – May 2027 (expected) · GPA 4.0</div>
         </div>
         <div class="tl-item reveal">
-          <h3>Associate Software Engineer 2 — Optum</h3>
-          <!-- TODO: add dates -->
-          <div class="card-sub">~2 years</div>
+          <h3>Associate Software Engineer II — Optum Global Solutions</h3>
+          <div class="card-sub">Sep 2023 – Jul 2025 · Hyderabad, India</div>
           <ul>
-            <li>Built a production RAG pipeline over medical records</li>
-            <li>Built a Python pipeline that validated insurance claims</li>
+            <li>Built a production RAG pipeline with LLMs and vector databases over patient medical records, cutting physician review time per record by 70%+ (1.5 hrs to under 20 min)</li>
+            <li>Built an end-to-end Python pipeline to validate 5,000+ insurance claims, cutting processing time from 72 hrs to 18 min and saving $60K a year in operational costs</li>
+            <li>Led the migration of on-premises servers to Azure after earning the AZ-900 certification</li>
           </ul>
         </div>
         <div class="tl-item reveal">
-          <!-- TODO: add role title, dates, and what you worked on -->
-          <h3>Intern — Microsoft India</h3>
+          <h3>Software Developer Intern — Microsoft India</h3>
+          <div class="card-sub">Jul 2022 – Sep 2022 · Bengaluru, India</div>
+          <ul>
+            <li>Contributed to actionable messages in Microsoft Outlook for in-app task completion</li>
+            <li>Built a GitHub automation tool to streamline branch merging across engineering teams</li>
+          </ul>
         </div>
         <div class="tl-item reveal">
-          <!-- TODO: add university name and graduation year -->
-          <h3>B.Tech/BS in Computer Science (AI focus)</h3>
+          <h3>B.Tech in Computer Science (Artificial Intelligence) — Amrita Vishwa Vidyapeetham</h3>
+          <div class="card-sub">Jul 2019 – Jun 2023 · Bengaluru, India · GPA 8.32</div>
         </div>
       </div>
     </div>
@@ -420,7 +420,7 @@
       <div class="links">
         <a href="mailto:pujyakothapalli@gmail.com">pujyakothapalli@gmail.com</a>
         <a href="https://github.com/pujyakothapalli" target="_blank" rel="noopener">github</a>
-        <a href="https://www.linkedin.com/in/YOUR-HANDLE/" target="_blank" rel="noopener">linkedin</a>
+        <a href="https://www.linkedin.com/in/pujya-kothapalli-6b0b77201/" target="_blank" rel="noopener">linkedin</a>
       </div>
     </div>
   </section>
